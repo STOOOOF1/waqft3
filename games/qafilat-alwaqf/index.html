@@ -52,7 +52,7 @@ button,a{font-family:inherit;cursor:pointer}
 .vig.hit{box-shadow:inset 0 0 120px 30px rgba(200,30,30,.65)}
 .scr{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,47,46,.5);backdrop-filter:blur(3px);overflow:auto}
 .scr.on{display:flex}
-.box{width:min(100%,520px);background:#fffaf0;border-radius:24px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);text-align:center;border:3px solid var(--gold);max-height:100%;overflow:auto}
+.box{width:min(100%,520px);background:#fffaf0;border-radius:24px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);text-align:center;border:3px solid var(--gold);max-height:100%;overflow:auto;touch-action:pan-y}
 .box h1{font-size:clamp(30px,8vw,40px);font-weight:900;color:var(--teal);line-height:1.2}
 .box h2{font-size:22px;font-weight:900;color:var(--teal);margin:4px 0}
 .box p{color:#5d5d5d;font-size:15px;line-height:1.7;margin:6px 0}
@@ -68,6 +68,17 @@ button,a{font-family:inherit;cursor:pointer}
 .stg button{background:#fff;border:2px solid #eadfc4;border-radius:12px;padding:6px 2px;font-size:12px;font-weight:800;color:var(--teal);line-height:1.3}
 .stg button span{display:block;font-size:20px}
 .stg button i{display:block;font-style:normal;color:var(--gold);font-size:11px;min-height:13px}
+.spd{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+.spd button{background:#fff;border:2px solid #eadfc4;border-radius:12px;padding:6px 2px;font-size:12.5px;font-weight:900;color:#5d5d5d;line-height:1.3}
+.spd button span{display:block;font-size:20px}
+.spd button.on{border-color:#ff8c61;background:#fff1e8;color:#c0461b;transform:translateY(-2px)}
+.lvls{display:grid;gap:8px;margin-top:6px}
+.lv{display:flex;align-items:center;gap:10px;text-align:right;background:#fff;border:2px solid #eadfc4;border-radius:16px;padding:10px 12px;color:#14302f}
+.lv:hover{border-color:var(--gold)}
+.lv .ic{flex:0 0 44px;height:44px;border-radius:12px;background:#e7f7f4;display:grid;place-items:center;font-size:24px}
+.lv .tx{flex:1}.lv b{display:block;font-size:16px;color:var(--teal)}.lv small{color:#888;font-size:12.5px}
+.lv .st{font-size:13px;white-space:nowrap;text-align:center;line-height:1.3}
+.lab{font-weight:900;color:var(--teal);margin-top:10px;font-size:15px}
 .recap{text-align:right;background:#fff;border-radius:14px;padding:8px 12px;margin:10px 0;border:1px solid #eadfc4}
 .recap li{list-style:none;padding:4px 0;border-bottom:1px dashed #eadfc4;font-size:15px;font-weight:700}
 .recap li:last-child{border:none}
@@ -113,9 +124,10 @@ button,a{font-family:inherit;cursor:pointer}
   <div><b>⬇️</b> سحب للأسفل: انزلاق تحت اللافتات</div><div><b>🚪</b> البوابة الصحيحة: نقاط ومضاعِف</div>
   <div><b>🛡️</b> احتياطي: يحميك من اصطدام أو خطأ</div><div><b>🧲</b> تنويع: يجذب العوائد · <b>✖️٢</b> مضاعِف</div>
  </div>
- <button class="btn g" id="playAll">▶ ابدأ الرحلة كاملة</button>
- <p style="margin-top:12px;font-weight:800;color:var(--teal)">أو اختر محطة</p>
- <div class="stg" id="stgs"></div>
+ <div class="lab">١) اختر السرعة</div>
+ <div class="spd" id="spdHome"></div>
+ <div class="lab">٢) اختر المرحلة (١٠ أسئلة لكل مرحلة)</div>
+ <div class="lvls" id="stgs"></div>
  <p id="best" style="font-weight:800;color:var(--goldD)"></p>
  <a class="btn w" href="../../sites/summary/">📄 اقرأ الملخص أولًا</a>
  <a class="btn w" href="../../">⌂ البوابة</a>
@@ -123,7 +135,7 @@ button,a{font-family:inherit;cursor:pointer}
  <p class="note">الأسئلة من ملخص أعدّه الذكاء الاصطناعي اعتمادًا على بنك الأسئلة المعتمد، والمرجع هو البنك نفسه.</p>
 </div></div>
 <div class="scr" id="pause"><div class="box"><div class="big">⏸</div><h2>استراحة</h2>
- <button class="btn g" id="resume">▶ تابع</button><button class="btn w" id="quit">إنهاء الجولة</button></div></div>
+ <button class="btn g" id="resume">▶ تابع</button><button class="btn w" id="quit">إنهاء الجولة وعرض النتيجة</button><button class="btn w" id="toLevels">🗺️ تغيير المرحلة أو السرعة</button></div></div>
 <div class="scr" id="fbS"><div class="box" id="fbBox"></div></div>
 <div class="scr" id="stop"><div class="box" id="stopBox"></div></div>
 <div class="scr" id="over"><div class="box" id="overBox"></div></div>
@@ -252,18 +264,31 @@ const SFX={coin:()=>snd(1320,.07,'square',.04,1900),jump:()=>snd(380,.18,'sine',
 const setMute=()=>$('muteB').textContent=muted?'🔇':'🔊';setMute();
 $('muteB').onclick=()=>{muted=!muted;localStorage.setItem('runner-mute',muted?'1':'0');setMute();};
 
+// ================= السرعات =================
+const SPEEDS=[
+ {n:'بطيء',ic:'🐢',v0:8.5,vmax:13,ramp:.002,gap:1.3},
+ {n:'متوسط',ic:'🐪',v0:12,vmax:19,ramp:.003,gap:1.12},
+ {n:'سريع',ic:'🐎',v0:15.5,vmax:25,ramp:.004,gap:1},
+ {n:'سريع جدًا',ic:'🚀',v0:19.5,vmax:32,ramp:.005,gap:.9}];
+let speedSel=Math.min(3,Math.max(0,+(localStorage.getItem('runner-speed')??1)));
+function speedPicker(id,onPick){const el=$(id);
+ el.innerHTML=SPEEDS.map((v,i)=>`<button data-s="${i}" class="${i===speedSel?'on':''}"><span>${v.ic}</span>${v.n}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{speedSel=+b.dataset.s;localStorage.setItem('runner-speed',speedSel);el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(onPick)onPick();});}
+const starsOf=i=>+localStorage.getItem('runner-stars2-'+i)||0;
+const bestSpdOf=i=>{const v=localStorage.getItem('runner-spd2-'+i);return v==null?-1:+v;};
+
 // ================= حالة اللعبة =================
 let G=null,running=false,last=0;
 function clearWorld(){for(const o of objs)scene.remove(o);objs.length=0;}
-function newGame(stages){
- clearWorld();
- G={stages,si:0,qi:0,Q:[],lane:1,x:0,y:0,vy:0,slide:0,speed:13,dist:0,score:0,coins:0,hearts:3,streak:0,bestStreak:0,right:0,wrong:0,
+function newGame(level,sp){
+ clearWorld();const SP=SPEEDS[sp];
+ G={level,sp,SP,stages:[level],si:0,qi:0,Q:[],lane:1,x:0,y:0,vy:0,slide:0,speed:SP.v0,dist:0,score:0,coins:0,hearts:3,streak:0,bestStreak:0,right:0,wrong:0,
   inv:0,ts:1,tsT:1,reading:false,shield:false,magnet:0,dbl:0,spawnAcc:0,nextRow:16,q:null,qGap:60,wrongs:[],stageRight:0,t:0,crashT:0,prevLane:1};
  startStage();
  for(let z=-25;z>-150;z-=18)spawnRow(z,true);
 }
-function startStage(){const S=STAGES[G.stages[G.si]];G.Q=shuffle(S.Q);G.qi=0;G.stageRight=0;G.qGap=55;
- $('stg').textContent=S.ic+' المحطة '+AR(G.stages[G.si]+1)+': '+S.t+' · سؤال '+AR(1)+' من '+AR(S.Q.length);}
+function stageLabel(){const S=STAGES[G.level];$('stg').textContent=S.ic+' المرحلة '+AR(G.level+1)+': '+S.t+' · سؤال '+AR(Math.min(G.qi+1,G.Q.length))+' من '+AR(G.Q.length)+' · '+G.SP.ic+' '+G.SP.n;}
+function startStage(){const S=STAGES[G.level];G.Q=shuffle(S.Q);G.qi=0;G.stageRight=0;G.qGap=55;stageLabel();}
 const mult=()=>Math.min(5,1+Math.floor(G.streak/2))*(G.dbl>0?2:1);
 const FAR=-150;
 function nearGate(z){return G.q&&Math.abs(z-G.q.z)<16;}
@@ -283,7 +308,7 @@ function coinArcOrLine(l,z){Math.random()<.5?coinLine(l,z,6):coinArc(l,z);}
 
 function spawnQuestion(){
  const it=G.Q[G.qi],order=shuffle([0,1,2]);
- const read=Math.max(3.4,4.6-G.si*.1-Math.min(G.streak,6)*.1); // زمن الوصول بعد القراءة
+ const read=Math.max(3.4,4.6-G.sp*.15-Math.min(G.streak,6)*.1); // زمن الوصول بعد القراءة
  const z=Math.max(-120,-G.speed*read);
  G.q={it,order,ans:order.indexOf(0),z,read,el:0};
  // أزل العوائق القريبة من البوابة
@@ -326,35 +351,46 @@ function judge(){
    $('fbBox').innerHTML=`<div class="big">✗</div><h2>ليست هذه البوابة</h2><div class="fb">${q.it.q}<div class="ans">✓ ${q.it.o[0]}</div>${q.it.w}<br><small>السؤال ${AR(q.it.b)} في بنك الأسئلة${protectedByShield?' · حماك الاحتياطي فلم تخسر قلبًا':''}</small></div><button class="btn g" id="fbGo">▶ تابع الركض</button>`;
    $('fbS').classList.add('on');$('fbGo').onclick=()=>{$('fbS').classList.remove('on');G.inv=1.5;resume();};}}
  G.qi++;G.qGap=ok?45:35;hud();
- if(G.hearts>0&&G.qi<G.Q.length)$('stg').textContent=$('stg').textContent.replace(/سؤال \S+ من/,'سؤال '+AR(G.qi+1)+' من');
+ if(G.hearts>0&&G.qi<G.Q.length)stageLabel();
  if(G.qi>=G.Q.length&&G.hearts>0)G.stageEndIn=2.2;
 }
 function stageDone(){
- running=false;$('qb').classList.remove('on');
- const S=STAGES[G.stages[G.si]],n=G.Q.length,r=G.stageRight,stars=r===n?3:r>=n-1?2:r>=Math.ceil(n/2)?1:0;
- const bonus=stars*200;G.score+=bonus;if(G.hearts<3)G.hearts++;hud();SFX.stage();
- const k='runner-stars-'+G.stages[G.si];if(stars>(+localStorage.getItem(k)||0))localStorage.setItem(k,stars);
- const lastS=G.si>=G.stages.length-1;
- $('stopBox').innerHTML=`<div class="big">${S.ic}</div><h2>محطة «${S.t}»</h2><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
-  <p>${AR(r)} من ${AR(n)} صحيحة · مكافأة +${AR(bonus)}${G.hearts<=3?' · واستعدت قلبًا ❤️':''}</p>
+ running=false;$('qb').classList.remove('on');$('hud').classList.remove('on');
+ const S=STAGES[G.level],n=G.Q.length,r=G.stageRight,stars=r===n?3:r>=n-2?2:r>=Math.ceil(n/2)?1:0;
+ const bonus=stars*200;G.score+=bonus;SFX.stage();
+ if(stars>starsOf(G.level))localStorage.setItem('runner-stars2-'+G.level,stars);
+ if(stars>0&&G.sp>bestSpdOf(G.level))localStorage.setItem('runner-spd2-'+G.level,G.sp);
+ const prev=+localStorage.getItem('runner-best')||0;if(G.score>prev)localStorage.setItem('runner-best',Math.floor(G.score));
+ const hasNext=G.level<STAGES.length-1;
+ const seen=new Set(),wr=G.wrongs.filter(it=>!seen.has(it.q)&&seen.add(it.q));
+ $('stopBox').innerHTML=`<div class="big">${S.ic}</div><h2>أنهيت المرحلة ${AR(G.level+1)}: ${S.t}</h2><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+  <p>${AR(r)} من ${AR(n)} صحيحة · السرعة: ${G.SP.ic} ${G.SP.n} · النقاط ${AR(Math.floor(G.score))}</p>
   <ul class="recap">${S.recap.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <button class="btn g" id="nextS">${lastS?'🏁 إلى خط الوصول':'▶ انطلق إلى المحطة التالية'}</button>`;
- $('stop').classList.add('on');
- $('nextS').onclick=()=>{$('stop').classList.remove('on');if(lastS)return gameOver(true);G.si++;startStage();resume();};
+  ${wr.length?`<div class="rv"><b style="color:var(--teal)">راجع هذه (${AR(wr.length)})</b>${wr.map(it=>`<div>${it.q}<br><span class="c">✓ ${it.o[0]}</span></div>`).join('')}</div>`:''}
+  <div class="lab">سرعة الجولة القادمة</div><div class="spd" id="spdStop"></div>
+  ${hasNext?`<button class="btn g" id="nextS">▶ المرحلة ${AR(G.level+2)}: ${STAGES[G.level+1].t}</button>`:'<p style="font-weight:900;color:var(--goldD)">🏁 أنهيت المراحل كلها!</p>'}
+  <button class="btn w" id="againS">↻ أعد هذه المرحلة</button><button class="btn w" id="levelsS">🗺️ كل المراحل</button>`;
+ $('stop').classList.add('on');speedPicker('spdStop');
+ const lv=G.level;
+ if(hasNext)$('nextS').onclick=()=>{$('stop').classList.remove('on');begin(lv+1);};
+ $('againS').onclick=()=>{$('stop').classList.remove('on');begin(lv);};
+ $('levelsS').onclick=()=>{$('stop').classList.remove('on');showHome();};
 }
 function gameOver(won){
  running=false;$('qb').classList.remove('on');$('hud').classList.remove('on');$('fbS').classList.remove('on');
  const tot=G.right+G.wrong,acc=tot?Math.round(100*G.right/tot):0;
  const prev=+localStorage.getItem('runner-best')||0,rec=G.score>prev;if(rec)localStorage.setItem('runner-best',Math.floor(G.score));
  const seen=new Set(),wr=G.wrongs.filter(it=>!seen.has(it.q)&&seen.add(it.q));
- $('overBox').innerHTML=`<div class="big">${won?'🏁':'💥'}</div><h2>${won?'وصلت إلى خط النهاية!':'انتهت الجولة'}</h2>
+ $('overBox').innerHTML=`<div class="big">${won?'🏁':'💥'}</div><h2>${won?'وصلت إلى خط النهاية!':'انتهت الجولة'}</h2><p>المرحلة ${AR(G.level+1)}: ${STAGES[G.level].t} · ${G.SP.ic} ${G.SP.n}</p>
   ${rec?'<p style="color:var(--goldD);font-weight:900">🏆 رقم قياسي جديد!</p>':''}
   <div class="stats"><div><b>${AR(Math.floor(G.score))}</b>النقاط</div><div><b>${AR(acc)}٪</b>دقة الأسئلة</div><div><b>${AR(Math.floor(G.dist))}م</b>المسافة</div></div>
-  <button class="btn g" id="again">↻ اركض مرة أخرى</button><button class="btn w" id="toHome">القائمة</button>
+  <div class="lab">السرعة</div><div class="spd" id="spdOver"></div>
+  <button class="btn g" id="again">↻ أعد المرحلة ${AR(G.level+1)}</button>${G.level<STAGES.length-1?`<button class="btn w" id="nextO">▶ انتقل إلى المرحلة ${AR(G.level+2)}</button>`:''}<button class="btn w" id="toHome">🗺️ كل المراحل</button>
   ${wr.length?`<div class="rv"><b style="color:var(--teal)">راجع هذه (${AR(wr.length)})</b>${wr.map(it=>`<div>${it.q}<br><span class="c">✓ ${it.o[0]}</span><br><small>${it.w}</small></div>`).join('')}</div>`:''}
   <a class="btn w" href="../../sites/summary/">📄 الملخص</a>`;
- $('over').classList.add('on');const st=G.stages;
- $('again').onclick=()=>{$('over').classList.remove('on');begin(st);};
+ $('over').classList.add('on');speedPicker('spdOver');const lv=G.level;
+ $('again').onclick=()=>{$('over').classList.remove('on');begin(lv);};
+ if($('nextO'))$('nextO').onclick=()=>{$('over').classList.remove('on');begin(lv+1);};
  $('toHome').onclick=()=>{$('over').classList.remove('on');showHome();};
 }
 
@@ -392,11 +428,11 @@ function update(rdt){
  G.ts+=(G.tsT-G.ts)*Math.min(1,rdt*(G.tsT<G.ts?6:3.5));if(Math.abs(G.ts-G.tsT)<.01)G.ts=G.tsT;
  const dt=rdt*G.ts;
  G.t+=dt;
- const target=Math.min(30,13+G.dist*.0045+G.si*.6);G.speed+=(target-G.speed)*dt*.5;
+ const target=Math.min(G.SP.vmax,G.SP.v0+G.dist*G.SP.ramp);G.speed+=(target-G.speed)*dt*.5;
  const sp=G.crashT>0?G.speed*.35:G.speed;if(G.crashT>0)G.crashT-=dt;
  const d=sp*dt;G.dist+=d;G.score+=d*.5*(G.dbl>0?2:1);moveWorld(d);
  // الصفوف
- G.nextRow-=d;if(G.nextRow<=0){spawnRow(FAR);G.nextRow=Math.max(13,22-G.speed*.25)+rnd(0,6);}
+ G.nextRow-=d;if(G.nextRow<=0){spawnRow(FAR);G.nextRow=(Math.max(13,22-G.speed*.25)+rnd(0,6))*G.SP.gap;}
  // الأسئلة
  if(G.stageEndIn!=null){G.stageEndIn-=dt;if(G.stageEndIn<=0){G.stageEndIn=null;return stageDone();}}
  else if(!G.q&&G.qi<G.Q.length){G.qGap-=d;if(G.qGap<=0)spawnQuestion();}
@@ -446,14 +482,15 @@ function render(){
  renderer.render(scene,camera);
 }
 // ================= البداية =================
-function begin(stages){newGame(stages);hud();$('hud').classList.add('on');running=true;last=performance.now();requestAnimationFrame(loop);}
+function begin(level){newGame(level,speedSel);hud();$('hud').classList.add('on');running=true;last=performance.now();requestAnimationFrame(loop);}
 function showHome(){
- $('stgs').innerHTML=STAGES.map((s,i)=>{const st=+localStorage.getItem('runner-stars-'+i)||0;return `<button data-i="${i}"><span>${s.ic}</span>${s.t}<i>${st?'⭐'.repeat(st):''}</i></button>`;}).join('');
- document.querySelectorAll('#stgs button').forEach(b=>b.onclick=()=>{$('home').classList.remove('on');begin([+b.dataset.i]);});
+ speedPicker('spdHome');
+ $('stgs').innerHTML=STAGES.map((s,i)=>{const st=starsOf(i),bs=bestSpdOf(i);return `<button class="lv" data-i="${i}"><span class="ic">${s.ic}</span><span class="tx"><b>المرحلة ${AR(i+1)}: ${s.t}</b><small>١٠ أسئلة${bs>=0?' · أعلى سرعة أنجزتها: '+SPEEDS[bs].ic+' '+SPEEDS[bs].n:''}</small></span><span class="st">${'⭐'.repeat(st)+'☆'.repeat(3-st)}<br>▶</span></button>`;}).join('');
+ document.querySelectorAll('#stgs .lv').forEach(b=>b.onclick=()=>{$('home').classList.remove('on');begin(+b.dataset.i);});
  const best=+localStorage.getItem('runner-best')||0;$('best').textContent=best?'🏆 أفضل نتيجة: '+AR(best):'';
  G=null;clearWorld();$('home').classList.add('on');render();
 }
-$('playAll').onclick=()=>{$('home').classList.remove('on');begin(STAGES.map((_,i)=>i));};
+$('toLevels').onclick=()=>{$('pause').classList.remove('on');$('hud').classList.remove('on');$('qb').classList.remove('on');$('rd').classList.remove('on');showHome();};
 addEventListener('resize',()=>{if(!running)render();});
 window.RUNNER={get G(){return G;},act}; // للاختبار الآلي
 (document.fonts?document.fonts.ready:Promise.resolve()).then(showHome);
