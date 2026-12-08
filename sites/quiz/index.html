@@ -87,7 +87,6 @@ kbd{font-family:inherit;background:#fff;border:1px solid var(--line);border-radi
 const KEY='waqf-econ-quiz-v1';
 const L='أبجد';
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const ORD=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
 const byN={};BANK.forEach(b=>byN[b.n]=b);
 const SETS=[
  {id:'s1',t:'المجموعة الأولى',d:'الأسئلة من ١ إلى ٢٠ · اختيار من متعدد',ic:'١',ids:BANK.slice(0,20).map(b=>b.n)},
@@ -150,7 +149,7 @@ function render(){
   <div class="q">${b.q}</div>
   <div class="opts${b.o?'':' tf'}">${opts}</div>
   <div class="hint${R.hint[n]?' show':''}"><small>💡 تلميح (من إعداد الذكاء الاصطناعي)</small>${b.h}</div>
-  <div class="fb${chk?' show '+(ok?'ok':'no'):''}">${chk?`<strong>${ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة'}</strong>${ok?'':'<b>الصواب:</b> '+ansTxt+'<br>'}<b>التبرير:</b> ${b.r}<span class="ref">للمراجعة: السؤال ${ORD[b.m]} في المذكرة</span>`:''}</div>
+  <div class="fb${chk?' show '+(ok?'ok':'no'):''}">${chk?`<strong>${ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة'}</strong>${ok?'':'<b>الصواب:</b> '+ansTxt+'<br>'}<b>التبرير:</b> ${b.r}`:''}</div>
   <div class="acts">${chk?`<button class="pri" id="next">${R.i<R.ids.length-1?'التالي ←':'عرض النتيجة'}</button>`:`<button class="pri" id="check" ${sel===undefined?'disabled':''}>تحقق</button><button class="hb" id="hint" ${R.hint[n]?'disabled':''}>💡 تلميح</button>`}</div>
   <div class="nav"><a id="prev" class="${R.i?'':'off'}">→ السابق</a><a id="quit">حفظ والخروج</a><a id="skip" class="${R.i<R.ids.length-1?'':'off'}">التالي ←</a></div>
  </div></div>
@@ -181,7 +180,7 @@ function finish(){const sc=R.ids.filter(x=>R.checked[x]).length;
 function result(){
  const tot=R.ids.length,sc=R.ids.filter(x=>R.checked[x]).length,h=R.ids.filter(x=>R.hint[x]).length,pct=Math.round(100*sc/tot);
  const wrong=R.ids.filter(x=>!R.checked[x]);
- const msg=pct>=90?'ممتاز! إتقان واضح.':pct>=70?'جيد جدًا، راجع ما أخطأت فيه.':'راجع المذكرة في مواضع الأخطاء ثم أعد المحاولة.';
+ const msg=pct>=90?'ممتاز! إتقان واضح.':pct>=70?'جيد جدًا، راجع ما أخطأت فيه.':'راجع التبرير في مواضع الأخطاء ثم أعد المحاولة.';
  const info=setInfo(R.set);const nxt=R.set==='s1'?'s2':null;
  $('stage').innerHTML=`<div class="panel"><div class="pad res">
   <div style="font-size:15px;color:var(--gray);font-weight:700">${info.t}</div>
