@@ -24,7 +24,7 @@ button,a{font-family:inherit;cursor:pointer}
 .sub{margin-top:6px;display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .pw{display:flex;gap:6px}
 .pw span{background:rgba(0,0,0,.35);border-radius:99px;padding:1px 8px}
-.qban{position:fixed;left:50%;transform:translateX(-50%) translateY(-12px);top:calc(env(safe-area-inset-top) + 70px);z-index:6;width:min(96vw,560px);background:rgba(255,255,255,.9);color:#0f5c5a;border-radius:14px;padding:5px 8px 6px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:.3s;pointer-events:none;display:flex;gap:6px;align-items:center}
+.qban{position:fixed;left:50%;transform:translateX(-50%) translateY(-12px);top:calc(env(safe-area-inset-top) + 96px);z-index:6;width:min(96vw,560px);background:rgba(255,255,255,.9);color:#0f5c5a;border-radius:14px;padding:5px 8px 6px;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transition:.3s;pointer-events:none;display:flex;gap:6px;align-items:center}
 .qban.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .qban .qm{flex:1;min-width:0}
 .qban #qt{display:block;font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
@@ -55,6 +55,14 @@ button,a{font-family:inherit;cursor:pointer}
 .flash{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .35s}
 .flash.ok{background:radial-gradient(circle,rgba(80,255,150,0) 35%,rgba(80,255,150,.55));opacity:1;transition:none}
 .flash.no{background:radial-gradient(circle,rgba(255,60,60,0) 35%,rgba(255,60,60,.55));opacity:1;transition:none}
+.qmode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.qmode button{background:#fff;border:2px solid #eadfc4;border-radius:12px;padding:7px 5px;font-size:12.5px;font-weight:900;color:#5d5d5d;line-height:1.35}
+.qmode button b{display:block;font-size:14px;color:#14302f}
+.qmode button.on{border-color:#ff8c61;background:#fff1e8}
+.ttsrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0;font-weight:800;font-size:13.5px;color:#14302f}
+.ttsrow button{background:#fff;border:2px solid #eadfc4;border-radius:99px;padding:5px 14px;font-weight:900;font-size:13.5px;color:#5d5d5d}
+.ttsrow button.on{border-color:#14b8a6;background:#e7f7f4;color:#0f5c5a}
+.ttsnote{font-size:11.5px;color:#8a8a8a;margin-top:-2px}
 .gfx{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0}
 .gfx button{background:#fff;border:2px solid #eadfc4;border-radius:10px;padding:5px 2px;font-size:12px;font-weight:900;color:#5d5d5d}
 .gfx button.on{border-color:#14b8a6;background:#e7f7f4;color:#0f5c5a}
@@ -137,16 +145,19 @@ button,a{font-family:inherit;cursor:pointer}
  <div class="spd" id="spdHome"></div>
  <div class="lab">٢) اختر المرحلة (١٠ أسئلة لكل مرحلة)</div>
  <div class="lvls" id="stgs"></div>
+ <div class="lab">٣) طريقة عرض الأسئلة</div>
+ <div class="qmode" id="qmHome"></div>
+ <div class="ttsrow" id="ttsHome"></div>
  <div class="lab">🎨 جودة الرسوم</div>
  <div class="gfx" id="gfxHome"></div>
  <p id="best" style="font-weight:800;color:var(--goldD)"></p>
  <a class="btn w" href="../../sites/summary/">📄 اقرأ الملخص أولًا</a>
  <a class="btn w" href="../../">⌂ البوابة</a>
- <p class="keys">الحاسوب: الأسهم أو WASD، والمسافة للقفز، وP للإيقاف</p>
+ <p class="keys">الحاسوب: الأسهم أو WASD، والسهم الأعلى للقفز، والمسافة لإيقاف اللعب وعرض السؤال كاملًا، وP للإيقاف</p>
  <p class="note">الأسئلة من ملخص أعدّه الذكاء الاصطناعي اعتمادًا على بنك الأسئلة المعتمد، والمرجع هو البنك نفسه.</p>
 </div></div>
 <div class="scr" id="pause"><div class="box"><div class="big">⏸</div><h2>استراحة</h2>
- <button class="btn g" id="resume">▶ تابع</button><button class="btn w" id="quit">إنهاء الجولة وعرض النتيجة</button><div class="lab">🎨 جودة الرسوم</div><div class="gfx" id="gfxPause"></div><button class="btn w" id="toLevels">🗺️ تغيير المرحلة أو السرعة</button></div></div>
+ <button class="btn g" id="resume">▶ تابع</button><button class="btn w" id="quit">إنهاء الجولة وعرض النتيجة</button><div class="lab">طريقة عرض الأسئلة</div><div class="qmode" id="qmPause"></div><div class="ttsrow" id="ttsPause"></div><div class="lab">🎨 جودة الرسوم</div><div class="gfx" id="gfxPause"></div><button class="btn w" id="toLevels">🗺️ تغيير المرحلة أو السرعة</button></div></div>
 <div class="scr" id="fbS"><div class="box" id="fbBox"></div></div>
 <div class="scr" id="stop"><div class="box" id="stopBox"></div></div>
 <div class="scr" id="over"><div class="box" id="overBox"></div></div>
@@ -488,8 +499,9 @@ function coinArcOrLine(l,z){Math.random()<.5?coinLine(l,z,6):coinArc(l,z);}
 
 function spawnQuestion(){
  const it=G.Q[G.qi],order=shuffle([0,1,2]);
- const read=Math.max(3.4,4.6-G.sp*.15-Math.min(G.streak,6)*.1); // زمن الوصول بعد القراءة
- const z=Math.max(-120,-G.speed*read);
+ const run=qMode==='run';G.qRun=run;
+ const read=Math.max(3.4,4.6-G.sp*.15-Math.min(G.streak,6)*.1)+(run?2.2:0); // زمن الوصول (أطول دون توقف لقراءة المختصر)
+ const z=Math.max(run?-150:-120,-G.speed*read);
  G.q={it,order,ans:order.indexOf(0),z,read,el:0};
  // أزل العوائق القريبة من البوابة
  for(const o of objs.slice())if(o.userData.k!=='coin'&&o.userData.k!=='gate'&&Math.abs(o.position.z-z)<16){scene.remove(o);objs.splice(objs.indexOf(o),1);}
@@ -499,13 +511,34 @@ function spawnQuestion(){
  $('rn').textContent='السؤال '+AR(G.qi+1)+' من '+AR(G.Q.length);$('rq').textContent=it.fq||it.q;
  $('ro').innerHTML=order.map((oi,l)=>`<button data-l="${l}"><span class="ln"><i>${['⬅️','⬆️','➡️'][l]}</i>${['يسار','وسط','يمين'][l]}</span><span class="ft">${(it.fo||it.o)[oi]}${it.fo?`<span class="sh">على البوابة: «${it.o[oi]}»</span>`:''}</span></button>`).join('');
  document.querySelectorAll('#ro button').forEach(b=>b.onclick=()=>closeRead(+b.dataset.l));
- openRead();
+ if(run){markLane();$('qb').classList.add('on');sayQ(false);}else openRead();
 }
+// ================= طريقة الأسئلة والقراءة الصوتية =================
+let qMode=localStorage.getItem('runner-qmode')||'stop'; // stop: يتوقف ويعرض السؤال كاملًا، run: المختصر دون توقف
+function qmPicker(id){const el=$(id);if(!el)return;
+ el.innerHTML=[['stop','⏸️ أوقف واعرض كاملًا','يتوقف اللعب عند كل سؤال'],['run','🏃 دون توقف','السؤال المختصر وأنت تجري']].map(([k,t,d])=>`<button data-m="${k}" class="${k===qMode?'on':''}"><b>${t}</b>${d}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{qMode=b.dataset.m;localStorage.setItem('runner-qmode',qMode);qmPicker(id);});}
+const TTS={on:localStorage.getItem('runner-tts')==='1',voice:null,
+ native:()=>window.AndroidTTS&&typeof AndroidTTS.speak==='function',
+ ok(){return this.native()||('speechSynthesis' in window);},
+ pick(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));this.voice=v.find(v=>/SA/i.test(v.lang))||v[0]||null;},
+ say(t){if(!this.on||!t)return;t=t.replace(/[«»…]/g,' ').replace(/\s+/g,' ');
+  if(this.native()){try{AndroidTTS.speak(t);}catch(e){}return;}
+  if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=this.voice?this.voice.lang:'ar-SA';if(this.voice)u.voice=this.voice;u.rate=1.05;speechSynthesis.speak(u);},
+ stop(){if(this.native()){try{AndroidTTS.stop();}catch(e){}return;}if('speechSynthesis' in window)speechSynthesis.cancel();}};
+if('speechSynthesis' in window){TTS.pick();speechSynthesis.onvoiceschanged=()=>TTS.pick();}
+function ttsPicker(id){const el=$(id);if(!el)return;
+ if(!TTS.ok()){el.innerHTML='<span class="ttsnote">القراءة الصوتية غير متاحة في هذا المتصفح</span>';return;}
+ el.innerHTML=`🗣️ قراءة الأسئلة صوتيًا <button class="${TTS.on?'on':''}">${TTS.on?'مفعّلة':'متوقفة'}</button>`+(TTS.on&&(TTS.native()?!(AndroidTTS.ready&&AndroidTTS.ready()):!TTS.voice)?'<div class="ttsnote" style="flex-basis:100%">إن لم تسمع صوتًا فثبّت صوتًا عربيًا من إعدادات الجهاز</div>':'');
+ el.style.flexWrap='wrap';el.querySelector('button').onclick=()=>{TTS.on=!TTS.on;localStorage.setItem('runner-tts',TTS.on?'1':'0');if(!TTS.on)TTS.stop();else TTS.say('ستُقرأ الأسئلة بصوت مسموع');ttsPicker(id);};}
+const LN=['يسار','وسط','يمين'];
+function sayQ(full){if(!G||!G.q)return;const it=G.q.it,o=full?(it.fo||it.o):it.o;
+ TTS.say((full?(it.fq||it.q):it.q)+' . '+G.q.order.map((oi,l)=>LN[l]+': '+o[oi]).join(' . '));}
 // قراءة السؤال: تباطؤ سلس حتى التوقف، ثم انطلاق سلس
 function markLane(){document.querySelectorAll('#qo div,#ro button').forEach(d=>d.classList.toggle('me',+d.dataset.l===G.lane));}
-function openRead(){if(!G||!G.q)return;G.reading=true;G.tsT=0;markLane();$('qb').classList.remove('on');$('rd').classList.add('on');}
+function openRead(){if(!G||!G.q)return;G.reading=true;G.tsT=0;markLane();$('qb').classList.remove('on');$('rd').classList.add('on');sayQ(true);}
 function closeRead(l){if(!G||!G.reading)return;if(l!=null&&l!==G.lane){G.prevLane=G.lane;G.lane=l;SFX.lane();}
- G.reading=false;G.tsT=1;markLane();$('rd').classList.remove('on');if(G.q)$('qb').classList.add('on');}
+ G.reading=false;G.tsT=1;markLane();$('rd').classList.remove('on');if(G.q)$('qb').classList.add('on');TTS.stop();}
 $('rgo').onclick=()=>closeRead();
 $('rb').onclick=()=>{if(running&&G&&G.q&&!G.reading)openRead();};
 function hud(){
@@ -523,7 +556,7 @@ function hurt(reason){
  hud();if(G.hearts<=0){running=false;setTimeout(()=>gameOver(false),700);}return true;
 }
 function judge(){
- const q=G.q,ok=G.lane===q.ans;$('qb').classList.remove('on');$('rd').classList.remove('on');G.reading=false;G.tsT=1;G.q=null;
+ TTS.stop();const q=G.q,ok=G.lane===q.ans;$('qb').classList.remove('on');$('rd').classList.remove('on');G.reading=false;G.tsT=1;G.q=null;
  flash(ok);emit(G.x,1.5,-.5,ok?[0x2ecc71,0xffffff,0xffd166]:[0xff4d6d,0xffffff],ok?26:12,{sp:4.5,life:.8,size:.32,world:1});
  if(ok){G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);G.right++;G.stageRight++;const p=100*mult();G.score+=p;SFX.ok();toast('✓ صحيح! +'+AR(p),'#c8ffd9');popMul();}
  else{G.wrong++;G.wrongs.push(q.it);SFX.no();
@@ -583,7 +616,8 @@ function act(a){if(!running||!G)return;
  else if(a==='D'){if(G.rocket>0)return;if(G.y>.05)G.vy=-18;G.slide=.75;SFX.slide();}}
 addEventListener('keydown',e=>{const k=e.key;
  if(k==='ArrowLeft'||k==='a'||k==='A'||k==='ش')act('L');else if(k==='ArrowRight'||k==='d'||k==='D'||k==='ي')act('R');
- else if(k==='ArrowUp'||k==='w'||k==='W'||k===' '||k==='ص')act('U');else if(k==='Enter')act('GO');else if(k==='ArrowDown'||k==='s'||k==='S'||k==='س')act('D');
+ else if(k===' '){if(running&&G&&G.q&&!G.reading)openRead();else if(running&&G&&G.reading)closeRead();else act('U');}
+ else if(k==='ArrowUp'||k==='w'||k==='W'||k==='ص')act('U');else if(k==='Enter')act('GO');else if(k==='ArrowDown'||k==='s'||k==='S'||k==='س')act('D');
  else if(k==='p'||k==='P'||k==='Escape'){running?pause():($('pause').classList.contains('on')&&resume());}
  if(k.startsWith('Arrow')||k===' ')e.preventDefault();});
 let sx=null,sy=null,used=false;
@@ -591,7 +625,7 @@ addEventListener('pointerdown',e=>{if(e.target.closest('.scr,.ib,.rgo,.ropts,.rb
 addEventListener('pointermove',e=>{if(sx==null||used)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<28)return;used=true;
  if(Math.abs(dx)>Math.abs(dy))act(dx<0?'L':'R');else act(dy<0?'U':'D');});
 addEventListener('pointerup',()=>{sx=null;});
-function pause(){if(!running)return;running=false;gfxPicker('gfxPause');$('pause').classList.add('on');}
+function pause(){if(!running)return;running=false;TTS.stop();gfxPicker('gfxPause');qmPicker('qmPause');ttsPicker('ttsPause');$('pause').classList.add('on');}
 function resume(){$('pause').classList.remove('on');running=true;last=performance.now();requestAnimationFrame(loop);}
 $('pauseB').onclick=pause;$('resume').onclick=resume;$('quit').onclick=()=>{$('pause').classList.remove('on');gameOver(false);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
@@ -688,7 +722,7 @@ function render(){
 // ================= البداية =================
 function begin(level){setAtmo(level%ATMO.length);updParts(0,0);fpsM.t=0;fpsM.n=0;fpsM.cool=1;newGame(level,speedSel);hud();$('hud').classList.add('on');running=true;last=performance.now();requestAnimationFrame(loop);}
 function showHome(){
- speedPicker('spdHome');gfxPicker('gfxHome');
+ speedPicker('spdHome');gfxPicker('gfxHome');qmPicker('qmHome');ttsPicker('ttsHome');
  $('stgs').innerHTML=STAGES.map((s,i)=>{const st=starsOf(i),bs=bestSpdOf(i);return `<button class="lv" data-i="${i}"><span class="ic">${s.ic}</span><span class="tx"><b>المرحلة ${AR(i+1)}: ${s.t}</b><small>١٠ أسئلة${bs>=0?' · أعلى سرعة أنجزتها: '+SPEEDS[bs].ic+' '+SPEEDS[bs].n:''}</small></span><span class="st">${'⭐'.repeat(st)+'☆'.repeat(3-st)}<br>▶</span></button>`;}).join('');
  document.querySelectorAll('#stgs .lv').forEach(b=>b.onclick=()=>{$('home').classList.remove('on');begin(+b.dataset.i);});
  const best=+localStorage.getItem('runner-best')||0;$('best').textContent=best?'🏆 أفضل نتيجة: '+AR(best):'';

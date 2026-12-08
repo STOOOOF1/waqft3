@@ -7,6 +7,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.speech.tts.TextToSpeech;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -15,6 +17,7 @@ import android.webkit.WebViewClient;
 
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /** يعرض لعبة «ركض الوقف» من ملفات التطبيق نفسه، فتعمل دون إنترنت. */
@@ -23,6 +26,17 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START = "https://" + HOST + "/game/index.html";
     private WebView web;
+    private TextToSpeech tts;
+    private volatile boolean ttsReady = false;
+
+    /** جسر القراءة الصوتية: تستدعيه اللعبة باسم AndroidTTS */
+    public class TtsBridge {
+        @JavascriptInterface public void speak(String text) {
+            if (ttsReady && tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "q");
+        }
+        @JavascriptInterface public void stop() { if (tts != null) tts.stop(); }
+        @JavascriptInterface public boolean ready() { return ttsReady; }
+    }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -40,6 +54,15 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        tts = new TextToSpeech(this, status -> {
+            if (status == TextToSpeech.SUCCESS) {
+                int r = tts.setLanguage(new Locale("ar", "SA"));
+                if (r < 0) r = tts.setLanguage(new Locale("ar"));
+                tts.setSpeechRate(1.05f);
+                ttsReady = r >= 0;
+            }
+        });
+        web.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
@@ -85,8 +108,8 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hideBars(); }
-    @Override protected void onPause() { web.onPause(); super.onPause(); }
+    @Override protected void onPause() { if (tts != null) tts.stop(); web.onPause(); super.onPause(); }
     @Override protected void onResume() { super.onResume(); web.onResume(); }
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
-    @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (tts != null) tts.shutdown(); web.destroy(); super.onDestroy(); }
 }
