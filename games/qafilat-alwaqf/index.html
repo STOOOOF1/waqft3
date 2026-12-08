@@ -36,13 +36,16 @@ button,a{font-family:inherit;cursor:pointer}
 .qban .tm i{display:block;height:100%;background:var(--gold);width:100%}
 .read{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .35s;background:radial-gradient(ellipse at center,rgba(255,255,255,.25),rgba(0,40,60,.25))}
 .read.on{opacity:1;pointer-events:auto}
-.rcard{width:min(100%,480px);background:#fff;border-radius:24px;padding:14px 14px 12px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3);border:4px solid #ffc233;transform:scale(.85);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.rcard{width:min(100%,480px);max-height:calc(100% - 8px);overflow:auto;touch-action:pan-y;background:#fff;border-radius:24px;padding:14px 14px 12px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3);border:4px solid #ffc233;transform:scale(.85);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
 .read.on .rcard{transform:scale(1)}
 .rcard small{display:block;color:#8a6420;font-weight:800;font-size:12.5px}
-.rq{font-size:clamp(20px,6vw,26px);font-weight:900;color:#0f5c5a;line-height:1.4;margin:4px 0 10px}
-.ropts{display:flex;direction:ltr;gap:7px}
-.ropts button{flex:1;direction:rtl;border:3px solid #d6eeea;background:#f3fbfa;border-radius:16px;padding:12px 5px;font-size:clamp(13.5px,3.8vw,16px);font-weight:900;color:#14302f;line-height:1.35;transition:.15s}
-.ropts button .ln{display:block;font-size:11px;color:#7a8c8a;font-weight:700;margin-bottom:2px}
+.rq{font-size:clamp(17px,4.8vw,21px);font-weight:900;color:#0f5c5a;line-height:1.55;margin:4px 0 10px}
+.ropts{display:flex;flex-direction:column;gap:7px}
+.ropts button{display:flex;align-items:center;gap:9px;text-align:right;border:3px solid #d6eeea;background:#f3fbfa;border-radius:16px;padding:9px 10px;font-size:clamp(14px,3.9vw,16px);font-weight:800;color:#14302f;line-height:1.5;transition:.15s}
+.ropts button .ln{flex:0 0 52px;text-align:center;font-size:11.5px;color:#0f5c5a;font-weight:900;background:#e2f4f1;border-radius:10px;padding:5px 2px;line-height:1.3}
+.ropts button .ln i{display:block;font-style:normal;font-size:17px}
+.ropts button .ft{flex:1}
+.ropts button .sh{display:block;font-size:11.5px;color:#8a6420;font-weight:800;margin-top:2px}
 .ropts button.me{border-color:#ffc233;background:#fff6d6;transform:translateY(-3px)}
 .rh{font-size:12.5px;color:#7a8c8a;margin-top:8px;font-weight:700}
 .rgo{display:block;width:100%;margin-top:9px;border:none;border-radius:14px;padding:12px;font-size:18px;font-weight:900;background:linear-gradient(135deg,#ffc233,#ff8c61);color:#4a2a05;box-shadow:0 4px 0 #c96a2e}
@@ -325,8 +328,8 @@ function spawnQuestion(){
  G.q.obj=mkGate(G.q,z);
  $('qt').textContent=it.q;
  $('qo').innerHTML=order.map((oi,l)=>`<div data-l="${l}">${it.o[oi]}</div>`).join('');
- $('rn').textContent='السؤال '+AR(G.qi+1)+' من '+AR(G.Q.length);$('rq').textContent=it.q;
- $('ro').innerHTML=order.map((oi,l)=>`<button data-l="${l}"><span class="ln">${['المسار الأيسر','الأوسط','المسار الأيمن'][l]}</span>${it.o[oi]}</button>`).join('');
+ $('rn').textContent='السؤال '+AR(G.qi+1)+' من '+AR(G.Q.length);$('rq').textContent=it.fq||it.q;
+ $('ro').innerHTML=order.map((oi,l)=>`<button data-l="${l}"><span class="ln"><i>${['⬅️','⬆️','➡️'][l]}</i>${['يسار','وسط','يمين'][l]}</span><span class="ft">${(it.fo||it.o)[oi]}${it.fo?`<span class="sh">على البوابة: «${it.o[oi]}»</span>`:''}</span></button>`).join('');
  document.querySelectorAll('#ro button').forEach(b=>b.onclick=()=>closeRead(+b.dataset.l));
  openRead();
 }
