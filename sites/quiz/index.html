@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار اقتصاديات الوقف والعمل الخيري — بنك الأسئلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14302f;--teal:#0f5c5a;--teal2:#1b7f7a;--tealL:#e3f1ef;--gold:#b8892f;--goldL:#f7efdc;--rose:#9c3d3d;--roseL:#fbefed;--ok:#1d7a4c;--okL:#e5f4ec;--gray:#5d6b6a;--line:#d6e6e3;--bg:#f3f8f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;line-height:1.7}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:660px;margin:0 auto;padding:14px 14px 48px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header h1{flex:1;font-size:19px;font-weight:900;color:var(--teal);line-height:1.35}
+header h1 small{display:block;font-size:12.5px;font-weight:500;color:var(--gray)}
+.hbtn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--teal);font-size:14px;text-decoration:none}
+.note{background:var(--goldL);border:1px solid #ead7ae;border-radius:14px;padding:10px 14px;font-size:13.5px;color:#6d5219;margin-bottom:12px}
+.panel{background:#fff;border-radius:22px;box-shadow:0 6px 24px rgba(15,92,90,.10);overflow:hidden}
+.panel::before{content:"";display:block;height:6px;background:linear-gradient(to left,var(--gold),var(--teal2))}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pad{padding:18px}
+.sets{display:grid;gap:10px;margin-top:12px}
+.set{display:flex;gap:12px;align-items:center;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);font-size:15px}
+.set:hover{border-color:var(--teal2)}
+.set .ic{flex:0 0 46px;height:46px;border-radius:12px;background:var(--tealL);color:var(--teal);display:grid;place-items:center;font-weight:900;font-size:20px}
+.set .tx{flex:1}.set b{display:block;font-size:17px;color:var(--teal)}.set small{color:var(--gray);font-size:13.5px}
+.set .st{font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+.set[disabled]{opacity:.5;cursor:default}
+h2.sec{font-size:17px;color:var(--teal);margin:18px 0 2px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--gray);margin-bottom:8px;gap:8px}
+.top .tag{background:var(--goldL);color:#8a6420;border-radius:99px;padding:2px 10px;font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.dot{width:27px;height:27px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--gray);padding:0}
+.dot.cur{border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 2px var(--tealL)}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.no{background:var(--rose);border-color:var(--rose);color:#fff}
+.dot.sel{background:var(--tealL)}
+.qnum{font-size:13px;color:var(--gray);font-weight:700}
+.q{font-size:19px;font-weight:800;color:var(--teal);margin:4px 0 14px;line-height:1.6}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;color:var(--ink);line-height:1.65}
+.opt .l{flex:0 0 28px;height:28px;border-radius:50%;background:var(--tealL);color:var(--teal);display:grid;place-items:center;font-weight:900}
+.opt:hover:not([disabled]){border-color:var(--teal2)}
+.opt.sel{border-color:var(--teal);background:var(--tealL)}
+.opt.right{border-color:var(--ok);background:var(--okL)}.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--rose);background:var(--roseL)}.opt.wrong .l{background:var(--rose);color:#fff}
+.opt[disabled]{cursor:default}
+.tf{grid-template-columns:1fr 1fr}.tf .opt{justify-content:center;font-weight:800;font-size:17px}
+.hint{display:none;margin-top:12px;background:var(--goldL);border-right:4px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:15px}
+.hint.show{display:block}.hint small{display:block;color:#8a6420;font-size:12px;font-weight:700}
+.fb{display:none;margin-top:12px;border-radius:12px;padding:12px 14px;font-size:15.5px}
+.fb.show{display:block}
+.fb.ok{background:var(--okL);border:1px solid #b9dfc9}.fb.no{background:var(--roseL);border:1px solid #efcaca}
+.fb strong{display:block;font-size:17px;margin-bottom:4px}.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--rose)}
+.fb .ref{display:block;margin-top:6px;font-size:13px;color:var(--gray)}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.acts button{border-radius:14px;padding:13px 16px;font-size:16px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--teal)}
+.acts .pri{flex:1;background:var(--teal);color:#fff;border:none}
+.acts .pri[disabled]{opacity:.45;cursor:default}
+.acts .hb{color:#8a6420;border-color:#ead7ae;background:var(--goldL)}
+.acts .hb[disabled]{opacity:.5;cursor:default}
+.nav{display:flex;justify-content:space-between;margin-top:12px;font-size:14px}
+.nav a{color:var(--teal);font-weight:700;cursor:pointer}
+.nav a.off{visibility:hidden}
+.res{text-align:center}
+.score{font-size:54px;font-weight:900;color:var(--teal);line-height:1.2}
+.res p{color:var(--gray);margin:6px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stats div{background:var(--tealL);border-radius:12px;padding:8px;font-size:13px;color:var(--gray)}.stats b{display:block;font-size:20px;color:var(--teal)}
+.res button{display:block;width:100%;margin-top:8px;border-radius:14px;padding:13px;font-size:16px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--teal)}
+.res button.pri{background:var(--teal);color:#fff;border:none}
+.rv{text-align:right;margin-top:14px}
+.rv .it{border-top:1px solid var(--line);padding:10px 0;font-size:14.5px}
+.rv .it b{color:var(--rose)}.rv .it .c{color:var(--ok);font-weight:700}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;border-radius:99px;padding:9px 20px;font-weight:700;transition:transform .3s;z-index:40;font-size:14.5px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+kbd{font-family:inherit;background:#fff;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px}
+.keys{font-size:12.5px;color:var(--gray);text-align:center;margin-top:10px}
+@media(max-width:480px){.q{font-size:17.5px}.opt{font-size:15px;padding:10px 12px}.dot{width:25px;height:25px;font-size:11.5px}.keys{display:none}}
+</style></head><body>
+<div class="wrap">
+ <header><h1>اختبار اقتصاديات الوقف<small>بنك الأسئلة المعتمد · ٤٠ سؤالًا في مجموعتين من ٢٠</small></h1><a class="hbtn" href="../../">⌂ البوابة</a></header>
+ <div id="stage"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="bank.js"></script>
+<script>
+(function(){
+const KEY='waqf-econ-quiz-v1';
+const L='أبجد';
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ORD=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+const byN={};BANK.forEach(b=>byN[b.n]=b);
+const SETS=[
+ {id:'s1',t:'المجموعة الأولى',d:'الأسئلة من ١ إلى ٢٠ · اختيار من متعدد',ic:'١',ids:BANK.slice(0,20).map(b=>b.n)},
+ {id:'s2',t:'المجموعة الثانية',d:'من ٢١ إلى ٣٠ اختيار من متعدد، ومن ٣١ إلى ٤٠ صح وخطأ',ic:'٢',ids:BANK.slice(20,40).map(b=>b.n)}
+];
+let S={runs:{},best:{},wrong:{}};
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r);}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1500);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let R=null; // الجولة الحالية
+function setInfo(id){
+ if(id==='rand')return{id,t:'مجموعة عشوائية',d:'٢٠ سؤالًا مختارة عشوائيًا من الأربعين'};
+ if(id==='wrong')return{id,t:'مراجعة أخطائي',d:'الأسئلة التي أخطأت فيها ولم تصححها بعد'};
+ return SETS.find(s=>s.id===id);
+}
+function start(id,ids){
+ R={set:id,ids,i:0,ans:{},checked:{},hint:{},done:false};
+ S.runs[id]=R;save();render();
+}
+function home(){
+ R=null;S.cur=null;save();
+ const nw=Object.keys(S.wrong).length;
+ const card=(s,extra)=>{const run=S.runs[s.id];const b=S.best[s.id];
+  let st='';if(run&&!run.done){const k=Object.keys(run.checked).length;st='متابعة '+AR(k)+'/'+AR(run.ids.length);}else if(b!=null)st='أفضل نتيجة '+AR(b)+'/٢٠';
+  return `<button class="set" data-id="${s.id}" ${extra||''}><span class="ic">${s.ic}</span><span class="tx"><b>${s.t}</b><small>${s.d}</small></span><span class="st">${st}</span></button>`;};
+ $('stage').innerHTML=`<div class="note"><b>الأسئلة والإجابات والتبرير</b> منقولة بنصها من بنك الأسئلة المعتمد. أما <b>التلميحات</b> فمن إعداد الذكاء الاصطناعي، فلا تعدّها جزءًا من المرجع.</div>
+ <div class="panel"><div class="pad">
+  <b style="color:var(--teal);font-size:17px">كيف يعمل الاختبار؟</b>
+  <p style="font-size:15px;color:var(--gray);margin-top:4px">اختر إجابتك ثم اضغط <b>تحقق</b> لترى الصواب والتبرير. وإن احتجت فاضغط <b>تلميح</b> قبل التحقق (يُحسب السؤال بتلميح). تقدّمك يُحفظ في المتصفح.</p>
+  <h2 class="sec">المجموعات المعتمدة</h2>
+  <div class="sets">${SETS.map(s=>card(s)).join('')}</div>
+  <h2 class="sec">تدريب إضافي</h2>
+  <div class="sets">${card({id:'rand',t:'مجموعة عشوائية',d:'٢٠ سؤالًا مختارة عشوائيًا من الأربعين',ic:'🔀'})}
+  ${card({id:'wrong',t:'مراجعة أخطائي',d:nw?AR(nw)+' سؤالًا تنتظر التصحيح':'لا أخطاء محفوظة حتى الآن',ic:'↺'},nw?'':'disabled')}</div>
+ </div></div>`;
+ document.querySelectorAll('.set').forEach(b=>b.onclick=()=>{const id=b.dataset.id;const run=S.runs[id];
+  if(run&&!run.done){R=run;render();return;}
+  if(id==='rand')start(id,shuffle(BANK.map(b=>b.n)).slice(0,20));
+  else if(id==='wrong')start(id,shuffle(Object.keys(S.wrong).map(Number)).slice(0,20));
+  else start(id,setInfo(id).ids.slice());});
+}
+function isRight(b,v){return b.o?v===b.a:v===b.a;}
+function render(){
+ if(!R)return home();
+ if(R.done)return result();
+ const n=R.ids[R.i],b=byN[n],chk=n in R.checked,sel=R.ans[n],info=setInfo(R.set);
+ const dots=R.ids.map((x,k)=>{let c='dot';if(k===R.i)c+=' cur';if(x in R.checked)c+=R.checked[x]?' ok':' no';else if(x in R.ans)c+=' sel';return `<button class="${c}" data-k="${k}">${AR(k+1)}</button>`;}).join('');
+ const choices=b.o?b.o.map((t,k)=>({v:k,lab:L[k],t})):[{v:true,lab:'✓',t:'صح'},{v:false,lab:'✗',t:'خطأ'}];
+ const opts=choices.map(c=>{let cl='opt';if(chk){if(c.v===b.a)cl+=' right';else if(c.v===sel)cl+=' wrong';}else if(c.v===sel)cl+=' sel';
+  return `<button class="${cl}" data-v="${c.v}" ${chk?'disabled':''}><span class="l">${c.lab}</span><span>${c.t}</span></button>`;}).join('');
+ const ok=chk&&R.checked[n];
+ const ansTxt=b.o?L[b.a]+'. '+b.o[b.a]:(b.a?'صح':'خطأ');
+ const nChk=Object.keys(R.checked).length;
+ $('stage').innerHTML=`<div class="top"><span class="tag">${info.t}</span><span>أُجيب ${AR(nChk)} من ${AR(R.ids.length)}</span></div>
+ <div class="dots">${dots}</div>
+ <div class="panel"><div class="pad">
+  <div class="qnum">السؤال ${AR(R.i+1)} من ${AR(R.ids.length)} · رقمه في البنك ${AR(b.n)} · ${b.o?'اختيار من متعدد':'صح أم خطأ؟'}</div>
+  <div class="q">${b.q}</div>
+  <div class="opts${b.o?'':' tf'}">${opts}</div>
+  <div class="hint${R.hint[n]?' show':''}"><small>💡 تلميح (من إعداد الذكاء الاصطناعي)</small>${b.h}</div>
+  <div class="fb${chk?' show '+(ok?'ok':'no'):''}">${chk?`<strong>${ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة'}</strong>${ok?'':'<b>الصواب:</b> '+ansTxt+'<br>'}<b>التبرير:</b> ${b.r}<span class="ref">للمراجعة: السؤال ${ORD[b.m]} في المذكرة</span>`:''}</div>
+  <div class="acts">${chk?`<button class="pri" id="next">${R.i<R.ids.length-1?'التالي ←':'عرض النتيجة'}</button>`:`<button class="pri" id="check" ${sel===undefined?'disabled':''}>تحقق</button><button class="hb" id="hint" ${R.hint[n]?'disabled':''}>💡 تلميح</button>`}</div>
+  <div class="nav"><a id="prev" class="${R.i?'':'off'}">→ السابق</a><a id="quit">حفظ والخروج</a><a id="skip" class="${R.i<R.ids.length-1?'':'off'}">التالي ←</a></div>
+ </div></div>
+ <div class="keys">لوحة المفاتيح: ${b.o?'<kbd>١</kbd>–<kbd>٤</kbd>':'<kbd>١</kbd> صح <kbd>٢</kbd> خطأ'} للاختيار · <kbd>H</kbd> تلميح · <kbd>Enter</kbd> تحقق/التالي · الأسهم للتنقل</div>`;
+ document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>go(+d.dataset.k));
+ document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(chk)return;const v=o.dataset.v;R.ans[n]=b.o?+v:v==='true';save();render();});
+ if($('check'))$('check').onclick=check;
+ if($('hint'))$('hint').onclick=hint;
+ if($('next'))$('next').onclick=next;
+ $('prev').onclick=()=>go(R.i-1);$('skip').onclick=()=>go(R.i+1);
+ $('quit').onclick=()=>{toast('حُفظ تقدّمك');home();};
+ save();
+}
+function go(k){if(k<0||k>=R.ids.length)return;R.i=k;render();window.scrollTo({top:0,behavior:'smooth'});}
+function hint(){const n=R.ids[R.i];if(n in R.checked)return;R.hint[n]=1;render();}
+function check(){const n=R.ids[R.i],b=byN[n];if(!(n in R.ans)||n in R.checked)return;
+ const ok=isRight(b,R.ans[n]);R.checked[n]=ok;
+ if(ok)delete S.wrong[n];else S.wrong[n]=1;
+ toast(ok?'أحسنت ✓':'راجع التبرير');render();}
+function next(){
+ const rest=R.ids.findIndex((x,k)=>k>R.i&&!(x in R.checked));
+ const any=R.ids.findIndex(x=>!(x in R.checked));
+ if(rest>=0)go(rest);else if(any>=0){toast('بقيت أسئلة لم تُجب');go(any);}else{R.done=true;finish();}
+}
+function finish(){const sc=R.ids.filter(x=>R.checked[x]).length;
+ if(R.set==='s1'||R.set==='s2')S.best[R.set]=Math.max(S.best[R.set]||0,sc);
+ save();render();window.scrollTo({top:0,behavior:'smooth'});}
+function result(){
+ const tot=R.ids.length,sc=R.ids.filter(x=>R.checked[x]).length,h=R.ids.filter(x=>R.hint[x]).length,pct=Math.round(100*sc/tot);
+ const wrong=R.ids.filter(x=>!R.checked[x]);
+ const msg=pct>=90?'ممتاز! إتقان واضح.':pct>=70?'جيد جدًا، راجع ما أخطأت فيه.':'راجع المذكرة في مواضع الأخطاء ثم أعد المحاولة.';
+ const info=setInfo(R.set);const nxt=R.set==='s1'?'s2':null;
+ $('stage').innerHTML=`<div class="panel"><div class="pad res">
+  <div style="font-size:15px;color:var(--gray);font-weight:700">${info.t}</div>
+  <div class="score">${AR(sc)} / ${AR(tot)}</div><p>${msg}</p>
+  <div class="stats"><div><b>${AR(pct)}٪</b>النسبة</div><div><b>${AR(tot-sc)}</b>خطأ</div><div><b>${AR(h)}</b>بتلميح</div></div>
+  ${wrong.length?`<button class="pri" id="retryW">أعد الأسئلة الخاطئة فقط (${AR(wrong.length)})</button>`:''}
+  ${nxt?`<button ${wrong.length?'':'class="pri"'} id="goNext">انتقل إلى المجموعة الثانية</button>`:''}
+  <button id="again">أعد المجموعة كاملة</button><button id="home">القائمة الرئيسة</button>
+  ${wrong.length?`<div class="rv"><b style="color:var(--teal)">مراجعة الأخطاء</b>${wrong.map(x=>{const b=byN[x];return `<div class="it"><div>${AR(b.n)}. ${b.q}</div><div>إجابتك: <b>${b.o?L[R.ans[x]]+'. '+b.o[R.ans[x]]:(R.ans[x]?'صح':'خطأ')}</b></div><div class="c">الصواب: ${b.o?L[b.a]+'. '+b.o[b.a]:(b.a?'صح':'خطأ')}</div><div style="color:var(--gray)">${b.r}</div></div>`;}).join('')}</div>`:''}
+ </div></div>`;
+ if($('retryW'))$('retryW').onclick=()=>start('wrong',shuffle(wrong));
+ if($('goNext'))$('goNext').onclick=()=>{const r=S.runs.s2;if(r&&!r.done){R=r;render();}else start('s2',SETS[1].ids.slice());};
+ $('again').onclick=()=>start(R.set,R.set==='rand'?shuffle(BANK.map(b=>b.n)).slice(0,20):R.set==='wrong'?shuffle(R.ids):setInfo(R.set).ids.slice());
+ $('home').onclick=home;
+}
+document.addEventListener('keydown',e=>{if(!R||R.done||e.ctrlKey||e.metaKey||e.altKey)return;
+ const n=R.ids[R.i],b=byN[n],chk=n in R.checked;
+ const k='١٢٣٤'.indexOf(e.key)>=0?'١٢٣٤'.indexOf(e.key)+1:+e.key;
+ if(!chk&&k>=1&&k<=(b.o?4:2)){R.ans[n]=b.o?k-1:k===1;render();return;}
+ if(e.key==='h'||e.key==='H'||e.key==='ا'){hint();return;}
+ if(e.key==='Enter'){chk?next():check();e.preventDefault();return;}
+ if(e.key==='ArrowRight')go(R.i-1);if(e.key==='ArrowLeft')go(R.i+1);
+});
+load();
+render();
+})();
+</script></body></html>

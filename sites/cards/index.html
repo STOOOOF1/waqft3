@@ -15,7 +15,10 @@ button{font-family:inherit;cursor:pointer}
 .total{background:#fff;border-radius:14px;padding:10px 12px;border:1px solid var(--line);margin-bottom:10px}
 .total .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}
 .bar{height:8px;background:var(--tealL);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(to left,var(--gold),var(--teal2));border-radius:99px;transition:width .4s}
-.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+@media(max-width:430px){.lv b{font-size:12.5px}.lv span{font-size:11px}}
+.body .opts{list-style:none;padding:0;margin:4px 0 8px}.body .opts li{padding:3px 8px;border-radius:8px;color:var(--gray)}.body .opts li.c{background:var(--tealL);color:var(--teal);font-weight:700}
+.body .why{background:var(--goldL);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:15.5px}
 .lv{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 5px 7px;text-align:center;position:relative;color:var(--ink)}
 .lv b{display:block;font-size:13.5px;color:var(--teal)}.lv span{display:block;font-size:12px;color:var(--gray);margin:2px 0 5px}
 .lv .bar{height:5px}
@@ -66,7 +69,7 @@ button{font-family:inherit;cursor:pointer}
 .confirm button.y{background:var(--rose);color:#fff;border:none}
 </style></head><body>
 <div class="wrap">
- <header><h1><span id="ttl"></span><small>بطاقات مذاكرة متدرّجة · 4 مستويات</small></h1><button class="btn-menu" id="menuBtn">☰ القائمة</button></header>
+ <header><h1><span id="ttl"></span><small>بطاقات مذاكرة متدرّجة · 5 مستويات</small></h1><button class="btn-menu" id="menuBtn">☰ القائمة</button></header>
  <div class="total"><div class="row"><span>تقدّمك الكلي</span><span id="totTxt"></span></div><div class="bar"><i id="totBar"></i></div></div>
  <div class="levels" id="levels"></div>
  <div class="share"><button id="shareBtn">🔗 انسخ رابط تقدّمك</button><p>احفظه في المفضلة: يعيدك إلى موضعك وما أنجزته ولو مُسح حفظ المتصفح</p></div>
@@ -78,9 +81,10 @@ button{font-family:inherit;cursor:pointer}
  <div class="confirm" id="confirm">سيُمسح المنجز في هذا المستوى. متأكد؟<br><button class="y" id="resetYes">نعم، امسح</button><button id="resetNo">تراجع</button></div>
 </div>
 <div class="toast" id="toast"></div>
+<script src="../quiz/bank.js"></script>
 <script>
 const COURSE={title:"اقتصاديات الوقف والعمل الخيري",slug:"waqf-econ"};
-const LEVELS=[{n:1,name:"الصورة الكبرى"},{n:2,name:"المفاهيم"},{n:3,name:"التفاصيل"},{n:4,name:"الإتقان"}];
+const LEVELS=[{n:1,name:"الصورة الكبرى"},{n:2,name:"المفاهيم"},{n:3,name:"التفاصيل"},{n:4,name:"الإتقان"},{n:5,name:"بنك الأسئلة"}];
 const C=[
 // ===== المستوى 1 =====
 [1,"س1","ما الوقف؟","الوقف هو <span class='k'>حبس الأصل وتسبيل المنفعة</span>: يبقى الأصل محفوظًا، وتذهب منافعه أو عوائده إلى جهات البر أو من يحددهم الواقف.<br>ميزته الكبرى <b>استمرارية الانتفاع</b>، فهو أداة مؤسسية تخدم أجيالًا متعاقبة."],
@@ -187,6 +191,12 @@ const C=[
 [4,"س30","كفايات العاملين وقيمهم","<ul><li><b>علمية:</b> أحكام الوقف، والمبادئ الاقتصادية، والاستثمار، وتحليل الاحتياجات.</li><li><b>مهنية:</b> التخطيط، والإدارة المالية، والمخاطر، والحوكمة، والموازنات، والتقنية.</li><li><b>قيم:</b> الأمانة، والنزاهة، والشفافية، والمساءلة، واحترام الشروط، وترشيد الموارد.</li><li><b>التطوير:</b> التعلم الإلكتروني ودراسة الحالات والمحاكاة، والتدريب والشهادات المهنية.</li></ul>"],
 [4,"الخاتمة","الخلاصة الجامعة للمقرر","تتحقق فاعلية مؤسسات الوقف والعمل الخيري بالجمع بين:<ol><li><b>الحوكمة الرشيدة</b>.</li><li><b>الكفاءة الاستثمارية</b>.</li><li><b>الابتكار المؤسسي</b>.</li><li><b>قياس الأثر</b>.</li></ol>مع كفاءات بشرية تجمع المعرفة الشرعية والاقتصادية والقيم المهنية؛ بما يرسّخ مكانتها في القطاع الثالث ويعزز دورها في التنمية."]
 ];
+// ===== المستوى 5: بنك الأسئلة المعتمد (منقول بنصه من ../quiz/bank.js) =====
+(function(){const L="أبجد";const ord=["","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر","السابع عشر","الثامن عشر","التاسع عشر","العشرون","الحادي والعشرون","الثاني والعشرون","الثالث والعشرون","الرابع والعشرون","الخامس والعشرون","السادس والعشرون","السابع والعشرون","الثامن والعشرون","التاسع والعشرون","الثلاثون"];
+ if(typeof BANK==="undefined")return;
+ BANK.forEach(b=>{const body=(b.o?"<ul class='opts'>"+b.o.map((t,k)=>"<li"+(k===b.a?" class='c'":"")+">"+L[k]+". "+t+(k===b.a?" ✓":"")+"</li>").join("")+"</ul>":"<p><b>الإجابة:</b> <span class='k'>"+(b.a?"صح":"خطأ")+"</span></p>")+"<div class='why'><b>التبرير:</b> "+b.r+"</div><p style='font-size:13.5px;color:var(--gray);margin-top:6px'>للمراجعة: السؤال "+ord[b.m]+" في المذكرة</p>";
+  C.push([5,"بنك "+b.n+" · س"+b.m,b.q,body]);});
+})();
 
 </script>
 <script>
