@@ -122,7 +122,7 @@ button,a{font-family:inherit;cursor:pointer}
  <div class="how">
   <div><b>⬅️➡️</b> سحب يمين/يسار: تغيير المسار</div><div><b>⬆️</b> سحب للأعلى: قفزة فوق العربات</div>
   <div><b>⬇️</b> سحب للأسفل: انزلاق تحت اللافتات</div><div><b>🚪</b> البوابة الصحيحة: نقاط ومضاعِف</div>
-  <div><b>🛡️</b> احتياطي: يحميك من اصطدام أو خطأ</div><div><b>🧲</b> تنويع: يجذب العوائد · <b>✖️٢</b> مضاعِف</div>
+  <div><b>🛡️</b> احتياطي: يحميك من اصطدام أو خطأ</div><div><b>🧲</b> تنويع: يجذب العوائد · <b>✖️٢</b> مضاعِف</div><div style="grid-column:1/-1"><b>🚀</b> صاروخ: يطير بك فوق العوائق لتجمع عوائد السماء، ثم يهبط بك قبل السؤال</div>
  </div>
  <div class="lab">١) اختر السرعة</div>
  <div class="spd" id="spdHome"></div>
@@ -203,6 +203,11 @@ fillDeco();
 
 // ================= اللاعب: شخصية أصلية =================
 const player=new THREE.Group();scene.add(player);
+const jet=new THREE.Group();player.add(jet);jet.visible=false;
+{const fm=new THREE.MeshBasicMaterial({color:0xffb703,transparent:true,opacity:.85}),fm2=new THREE.MeshBasicMaterial({color:0xff4d6d,transparent:true,opacity:.7});
+ const c1=new THREE.Mesh(new THREE.ConeGeometry(.32,1.1,12),fm);c1.rotation.x=Math.PI;c1.position.set(0,-.45,.15);jet.add(c1);
+ const c2=new THREE.Mesh(new THREE.ConeGeometry(.2,.7,12),fm2);c2.rotation.x=Math.PI;c2.position.set(0,-.3,.15);jet.add(c2);
+ const pack=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.55,12),new THREE.MeshLambertMaterial({color:0xff4d6d,emissive:0x5a0a1a}));pack.position.set(0,1.2,.3);jet.add(pack);}
 const body=new THREE.Group();player.add(body);
 mesh(CYL,MAT.white,.42,1.05,.36,0,1.05,0,body);            // الثوب
 mesh(BOX,MAT.cloth2,.86,.5,.5,0,1.35,0,body);               // الصدرية
@@ -236,6 +241,8 @@ function mkWagon(x,z){const g=new THREE.Group();const L=rnd(7,12);
  g.position.set(x,0,z-L/2);return addObj(g,{k:'wagon',hw:1,hd:L/2,top:3.3});}
 function mkCoin(x,y,z){const c=new THREE.Mesh(coinGeo,MAT.gold);c.rotation.x=Math.PI/2;c.position.set(x,y,z);return addObj(c,{k:'coin'});}
 function mkPower(x,z,kind){const g=new THREE.Group();const m=kind==='shield'?MAT.blue:kind==='magnet'?MAT.purple:MAT.orange;
+ if(kind==='rocket'){const R=new THREE.MeshLambertMaterial({color:0xff4d6d,emissive:0x5a0a1a});mesh(new THREE.CylinderGeometry(.22,.22,.8,12),R,1,1,1,0,0,0,g);mesh(new THREE.ConeGeometry(.22,.35,12),MAT.stone3,1,1,1,0,.57,0,g);for(const a of [0,2.1,4.2]){const f=mesh(BOX,MAT.stone,.06,.3,.25,Math.cos(a)*.22,-.3,Math.sin(a)*.22,g);f.rotation.y=-a;}g.rotation.z=.35;}
+ else
  if(kind==='magnet'){const a=mesh(new THREE.TorusGeometry(.4,.13,8,16,Math.PI),m,1,1,1,0,0,0,g);a.rotation.z=Math.PI;}
  else if(kind==='shield')mesh(new THREE.OctahedronGeometry(.5),m,1,1.2,.5,0,0,0,g);
  else{mesh(new THREE.TorusGeometry(.35,.12,8,16),m,1,1,1,0,0,0,g);mesh(BOX,m,.12,.7,.12,0,0,0,g).rotation.z=.8;mesh(BOX,m,.12,.7,.12,0,0,0,g).rotation.z=-.8;}
@@ -260,7 +267,7 @@ function mkGate(q,z){const g=new THREE.Group();
 // ================= الصوت =================
 let AC=null,muted=localStorage.getItem('runner-mute')==='1';
 function snd(f,d,type,v,slide){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(slide,AC.currentTime+d);g.gain.value=v||.12;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
-const SFX={coin:()=>snd(1320,.07,'square',.04,1900),jump:()=>snd(380,.18,'sine',.1,760),slide:()=>snd(300,.18,'triangle',.08,150),lane:()=>snd(520,.05,'sine',.05),ok:()=>{snd(660,.12,'triangle',.14);setTimeout(()=>snd(990,.2,'triangle',.14),90)},no:()=>snd(200,.4,'sawtooth',.1,80),hit:()=>snd(120,.3,'square',.12,60),pow:()=>[520,780,1040].forEach((f,i)=>setTimeout(()=>snd(f,.12,'sine',.12),i*70)),stage:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle',.13),i*110))};
+const SFX={rocket:()=>{snd(200,.6,'sawtooth',.06,900);setTimeout(()=>snd(500,.4,'triangle',.08,1200),150)},coin:()=>snd(1320,.07,'square',.04,1900),jump:()=>snd(380,.18,'sine',.1,760),slide:()=>snd(300,.18,'triangle',.08,150),lane:()=>snd(520,.05,'sine',.05),ok:()=>{snd(660,.12,'triangle',.14);setTimeout(()=>snd(990,.2,'triangle',.14),90)},no:()=>snd(200,.4,'sawtooth',.1,80),hit:()=>snd(120,.3,'square',.12,60),pow:()=>[520,780,1040].forEach((f,i)=>setTimeout(()=>snd(f,.12,'sine',.12),i*70)),stage:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle',.13),i*110))};
 const setMute=()=>$('muteB').textContent=muted?'🔇':'🔊';setMute();
 $('muteB').onclick=()=>{muted=!muted;localStorage.setItem('runner-mute',muted?'1':'0');setMute();};
 
@@ -283,7 +290,7 @@ function clearWorld(){for(const o of objs)scene.remove(o);objs.length=0;}
 function newGame(level,sp){
  clearWorld();const SP=SPEEDS[sp];
  G={level,sp,SP,stages:[level],si:0,qi:0,Q:[],lane:1,x:0,y:0,vy:0,slide:0,speed:SP.v0,dist:0,score:0,coins:0,hearts:3,streak:0,bestStreak:0,right:0,wrong:0,
-  inv:0,ts:1,tsT:1,reading:false,shield:false,magnet:0,dbl:0,spawnAcc:0,nextRow:16,q:null,qGap:60,wrongs:[],stageRight:0,t:0,crashT:0,prevLane:1};
+  inv:0,ts:1,tsT:1,reading:false,shield:false,magnet:0,dbl:0,rocket:0,spawnAcc:0,nextRow:16,q:null,qGap:60,wrongs:[],stageRight:0,t:0,crashT:0,prevLane:1};
  startStage();
  for(let z=-25;z>-150;z-=18)spawnRow(z,true);
 }
@@ -292,6 +299,8 @@ function startStage(){const S=STAGES[G.level];G.Q=shuffle(S.Q);G.qi=0;G.stageRig
 const mult=()=>Math.min(5,1+Math.floor(G.streak/2))*(G.dbl>0?2:1);
 const FAR=-150;
 function nearGate(z){return G.q&&Math.abs(z-G.q.z)<16;}
+const FLY=5.6;
+function rocketCoins(){let l=G.lane;const len=G.speed*(G.rocket-1.2);for(let z=-8,i=0;z>-len;z-=2.4,i++){if(i%8===7)l=Math.max(0,Math.min(2,l+(Math.random()<.5?-1:1)));mkCoin(LANES[l],FLY+.9,z);}}
 function spawnRow(z,easy){
  if(nearGate(z)){coinLine(G.lane,z,4);return;}
  const r=Math.random(),free=Math.random()*3|0;const lanes=[0,1,2].filter(l=>l!==free);
@@ -299,7 +308,7 @@ function spawnRow(z,easy){
  if(easy||r<.35){const l=lanes[Math.random()*2|0];place(pick(),l,z);coinLine(free,z,5);}
  else if(r<.8){for(const l of lanes)place(pick(),l,z);coinArcOrLine(free,z);}
  else{place('cart',0,z);place('cart',1,z);place('cart',2,z);for(let l=0;l<3;l++)coinArc(l,z,true);} // كل المسارات: اقفز!
- if(Math.random()<.12){const kinds=['shield','magnet','dbl'];mkPower(LANES[free],z-8,kinds[Math.random()*3|0]);}
+ if(G.rocket<=0&&Math.random()<.13){const kinds=['shield','magnet','dbl','rocket'];mkPower(LANES[free],z-8,kinds[Math.random()*4|0]);}
 }
 function place(t,l,z){const x=LANES[l];if(t==='cart')mkCart(x,z);else if(t==='sign')mkSign(x,z);else mkWagon(x,z+1);}
 function coinLine(l,z,n){for(let i=0;i<n;i++)mkCoin(LANES[l],.9,z+2-i*2.2);}
@@ -332,7 +341,7 @@ function hud(){
  $('sc').textContent=AR(Math.floor(G.score));$('co').textContent=AR(G.coins);
  const m=mult();$('mu').textContent='×'+AR(m);
  $('hp').textContent='❤️'.repeat(Math.max(0,G.hearts))+'🤍'.repeat(Math.max(0,3-G.hearts));
- $('pw').innerHTML=(G.shield?'<span>🛡️</span>':'')+(G.magnet>0?'<span>🧲 '+AR(Math.ceil(G.magnet))+'</span>':'')+(G.dbl>0?'<span>✖️٢ '+AR(Math.ceil(G.dbl))+'</span>':'');
+ $('pw').innerHTML=(G.shield?'<span>🛡️</span>':'')+(G.magnet>0?'<span>🧲 '+AR(Math.ceil(G.magnet))+'</span>':'')+(G.dbl>0?'<span>✖️٢ '+AR(Math.ceil(G.dbl))+'</span>':'')+(G.rocket>0?'<span>🚀 '+AR(Math.ceil(G.rocket))+'</span>':'');
 }
 let toastT;function toast(t,col){const e=$('toast');e.textContent=t;e.style.color=col||'#fff';e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),900);}
 function popMul(){const e=$('mu');e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),170);}
@@ -398,8 +407,8 @@ function gameOver(won){
 function act(a){if(!running||!G)return;
  if(G.reading){if(a==='L'||a==='R'){const n=Math.max(0,Math.min(2,G.lane+(a==='L'?-1:1)));if(n!==G.lane){G.prevLane=G.lane;G.lane=n;SFX.lane();markLane();}}else if(a==='U'||a==='GO')closeRead();return;}
  if(a==='L'||a==='R'){const n=Math.max(0,Math.min(2,G.lane+(a==='L'?-1:1)));if(n!==G.lane){G.prevLane=G.lane;G.lane=n;SFX.lane();}}
- else if(a==='U'){if(G.y<.05){G.vy=10.5;G.slide=0;SFX.jump();}}
- else if(a==='D'){if(G.y>.05)G.vy=-18;G.slide=.75;SFX.slide();}}
+ else if(a==='U'){if(G.rocket>0)return;if(G.y<.05){G.vy=10.5;G.slide=0;SFX.jump();}}
+ else if(a==='D'){if(G.rocket>0)return;if(G.y>.05)G.vy=-18;G.slide=.75;SFX.slide();}}
 addEventListener('keydown',e=>{const k=e.key;
  if(k==='ArrowLeft'||k==='a'||k==='A'||k==='ش')act('L');else if(k==='ArrowRight'||k==='d'||k==='D'||k==='ي')act('R');
  else if(k==='ArrowUp'||k==='w'||k==='W'||k===' '||k==='ص')act('U');else if(k==='Enter')act('GO');else if(k==='ArrowDown'||k==='s'||k==='S'||k==='س')act('D');
@@ -442,7 +451,9 @@ function update(rdt){
   if(G.q.z>=0)judge();if(!running)return;}
  // اللاعب
  G.x+=(LANES[G.lane]-G.x)*Math.min(1,dt*13);
- G.vy-=30*dt;G.y=Math.max(0,G.y+G.vy*dt);if(G.y===0&&G.vy<0)G.vy=0;
+ if(G.rocket>0){G.rocket-=dt;if(G.q&&G.q.z>-45)G.rocket=0; // اهبط قبل بوابة السؤال
+  if(G.rocket>0){G.y+=(FLY-G.y)*Math.min(1,dt*3);G.vy=0;}else{G.inv=Math.max(G.inv,1.3);hud();}}
+ else{G.vy-=30*dt;G.y=Math.max(0,G.y+G.vy*dt);if(G.y===0&&G.vy<0)G.vy=0;}
  if(G.slide>0)G.slide-=dt;
  if(G.inv>0)G.inv-=dt;if(G.magnet>0)G.magnet-=dt;if(G.dbl>0)G.dbl-=dt;
  const sliding=G.slide>0,ph=sliding?.85:1.9;
@@ -452,9 +463,9 @@ function update(rdt){
    if(G.magnet>0&&p.z>-18&&p.z<2){p.x+=(G.x-p.x)*dt*8;p.y+=(G.y+1-p.y)*dt*8;}
    if(Math.abs(p.z)<.8&&Math.abs(p.x-G.x)<.8&&p.y>G.y-.3&&p.y<G.y+ph+.4){G.coins++;G.score+=10*mult();SFX.coin();scene.remove(o);objs.splice(i,1);continue;}}
   else if(u.k==='pow'){o.rotation.y+=dt*2.5;o.position.y=1.2+Math.sin(G.t*4)*.15;
-   if(Math.abs(p.z)<.9&&Math.abs(p.x-G.x)<.9&&G.y<2){if(u.kind==='shield'){G.shield=true;toast('🛡️ احتياطي','#bfe6ff');}else if(u.kind==='magnet'){G.magnet=10;toast('🧲 تنويع','#e7c6ff');}else{G.dbl=10;toast('✖️٢ مضاعِف','#ffd59a');}
+   if(Math.abs(p.z)<.9&&Math.abs(p.x-G.x)<.9&&G.y<2){if(u.kind==='shield'){G.shield=true;toast('🛡️ احتياطي','#bfe6ff');}else if(u.kind==='magnet'){G.magnet=10;toast('🧲 تنويع','#e7c6ff');}else if(u.kind==='rocket'){if(!(G.q&&G.q.z>-45)){G.rocket=7;G.slide=0;rocketCoins();SFX.rocket();toast('🚀 انطلق الصاروخ!','#ffc2cc');}}else{G.dbl=10;toast('✖️٢ مضاعِف','#ffd59a');}
     SFX.pow();hud();scene.remove(o);objs.splice(i,1);continue;}}
-  else if(u.k!=='gate'&&G.inv<=0){
+  else if(u.k!=='gate'&&G.inv<=0&&G.rocket<=0){
    if(Math.abs(p.z)<u.hd+.35&&Math.abs(p.x-G.x)<u.hw+.3){
     let hit=false;
     if(u.k==='cart')hit=G.y<u.top-.05;
@@ -475,9 +486,9 @@ function render(){
   armL.rotation.x=-Math.sin(run)*.8;armR.rotation.x=Math.sin(run)*.8;tail.rotation.x=.3+Math.sin(run*2)*.15;
   player.rotation.z=(G.x-LANES[G.lane])*.12;
   player.visible=!(G.inv>0&&Math.floor(G.t*12)%2===0&&G.shield===false&&G.crashT<=0)||G.inv<=0;
-  shieldBall.visible=G.shield;
+  shieldBall.visible=G.shield;jet.visible=G.rocket>0;if(jet.visible){const f=1+Math.sin(G.t*40)*.18;jet.children[0].scale.set(1,f,1);jet.children[1].scale.set(1,1.2-f*.2,1);}
   pshadow.position.set(G.x,.02,0);pshadow.scale.setScalar(Math.max(.4,1-G.y*.15));
-  camera.position.set(G.x*.55,4.3+G.y*.25,7.2);camera.lookAt(G.x*.45,1.4,-8);
+  camera.position.set(G.x*.55,4.3+G.y*.95,7.2+G.y*.2);camera.lookAt(G.x*.45,1.4+G.y*.45,-8);
  }else{camera.position.set(0,4.6,7.4);camera.lookAt(0,1.4,-8);player.position.set(0,0,0);body.rotation.x=0;}
  renderer.render(scene,camera);
 }
@@ -492,7 +503,7 @@ function showHome(){
 }
 $('toLevels').onclick=()=>{$('pause').classList.remove('on');$('hud').classList.remove('on');$('qb').classList.remove('on');$('rd').classList.remove('on');showHome();};
 addEventListener('resize',()=>{if(!running)render();});
-window.RUNNER={get G(){return G;},act}; // للاختبار الآلي
+window.RUNNER={get G(){return G;},act,pow:k=>mkPower(LANES[G.lane],-6,k)}; // للاختبار الآلي
 (document.fonts?document.fonts.ready:Promise.resolve()).then(showHome);
 </script>
 <script>setTimeout(()=>{if(!window.RUNNER)document.getElementById('err').style.display='block';},9000);</script>
